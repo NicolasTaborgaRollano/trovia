@@ -10,26 +10,26 @@ export function HeroBanner() {
       <View style={styles.iconContainer}>
         <MaterialCommunityIcons
           name="bell-ring-outline"
-          size={36}
-          color={Theme.colors.primary}
+          size={24}
+          color={Theme.colors.white}
         />
       </View>
 
       <View style={styles.content}>
         <AppText
-          variant="caption"
+          variant="body"
           weight="bold"
           style={styles.title}
         >
-          Nunca pierdas una oportunidad
+          Encuentra lo que buscas
         </AppText>
 
         <AppText
           variant="caption"
           style={styles.description}
         >
-          Cuando una tienda publique una prenda similar a tu búsqueda,
-          recibirás una notificación al instante.
+          Recibe avisos cuando aparezcan productos,
+          prendas u ofertas que coincidan con tus alertas.
         </AppText>
       </View>
     </View>
@@ -40,7 +40,8 @@ const styles = StyleSheet.create({
   container: {
     marginHorizontal: Theme.spacing.lg,
     marginBottom: Theme.spacing.lg,
-    padding: Theme.spacing.lg,
+    paddingHorizontal: Theme.spacing.md,
+    paddingVertical: Theme.spacing.md,
     backgroundColor: Theme.colors.primary,
     borderRadius: Theme.radius.xl,
     flexDirection: "row",
@@ -48,10 +49,10 @@ const styles = StyleSheet.create({
   },
 
   iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: Theme.radius.pill,
-    backgroundColor: "rgba(255,255,255,0.15)",
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: "rgba(255,255,255,0.16)",
     justifyContent: "center",
     alignItems: "center",
     marginRight: Theme.spacing.md,
@@ -63,10 +64,11 @@ const styles = StyleSheet.create({
 
   title: {
     color: Theme.colors.white,
-    marginBottom: Theme.spacing.xs,
+    marginBottom: 4,
   },
 
   description: {
-    color: "rgba(255,255,255,0.9)",
+    color: "rgba(255,255,255,0.88)",
+    lineHeight: 19,
   },
 });

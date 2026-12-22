@@ -1,3 +1,42 @@
+import { Platform } from "react-native";
+import * as SecureStore from "expo-secure-store";
+
+import { api } from "@/services/api";
+
+const TOKEN_KEY = "trovia_token";
+
+async function saveToken(
+  token: string
+): Promise<void> {
+  if (Platform.OS === "web") {
+    localStorage.setItem(
+      TOKEN_KEY,
+      token
+    );
+
+    return;
+  }
+
+  await SecureStore.setItemAsync(
+    TOKEN_KEY,
+    token
+  );
+}
+
+async function removeToken(): Promise<void> {
+  if (Platform.OS === "web") {
+    localStorage.removeItem(
+      TOKEN_KEY
+    );
+
+    return;
+  }
+
+  await SecureStore.deleteItemAsync(
+    TOKEN_KEY
+  );
+}
+
 export interface LoginDto {
   email: string;
   password: string;
@@ -9,10 +48,16 @@ export interface RegisterDto {
   password: string;
 }
 
+export interface ActualizarPerfilDto {
+  name: string;
+  telefono?: string | null;
+}
+
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
+  telefono: string | null;
 }
 
 export interface AuthResponse {
@@ -22,65 +67,119 @@ export interface AuthResponse {
   user?: AuthUser;
 }
 
+export interface UpdateTelefonoResponse {
+  success: boolean;
+  message: string;
+  user: AuthUser;
+}
+
+export interface UpdatePerfilResponse {
+  success: boolean;
+  message: string;
+  user: AuthUser;
+}
+
+export interface DeleteAccountResponse {
+  success: boolean;
+  message: string;
+  deleted_at?: string;
+}
+
 class AuthService {
   async login(
     credentials: LoginDto
   ): Promise<AuthResponse> {
-    console.log("Login:", credentials);
+    const response =
+      await api.post<AuthResponse>(
+        "/auth/login",
+        credentials
+      );
 
-    // TODO: Conectar con el backend.
-    // Ejemplo:
-    // return api.post("/auth/login", credentials);
+    if (response.token) {
+      await saveToken(
+        response.token
+      );
+    }
 
-    return {
-      success: true,
-      message: "Inicio de sesión exitoso.",
-      token: "temporary-token",
-      user: {
-        id: "1",
-        name: "Usuario Demo",
-        email: credentials.email,
-      },
-    };
+    return response;
   }
 
   async register(
     data: RegisterDto
   ): Promise<AuthResponse> {
-    console.log("Register:", data);
+    const response =
+      await api.post<AuthResponse>(
+        "/auth/register",
+        data
+      );
 
-    // TODO: Conectar con el backend.
-    // Ejemplo:
-    // return api.post("/auth/register", data);
+    if (response.token) {
+      await saveToken(
+        response.token
+      );
+    }
 
-    return {
-      success: true,
-      message: "Registro exitoso.",
-      token: "temporary-token",
-      user: {
-        id: "1",
-        name: data.name,
-        email: data.email,
-      },
-    };
+    return response;
   }
 
   async logout(): Promise<void> {
-    console.log("Logout");
-
-    // TODO:
-    // - Eliminar token de SecureStore
-    // - Limpiar estado del usuario
+    await removeToken();
   }
 
   async me(): Promise<AuthUser | null> {
-    console.log("Current user");
+    try {
+      return await api.get<AuthUser>(
+        "/auth/me"
+      );
+    } catch {
+      return null;
+    }
+  }
 
-    // TODO:
-    // Obtener usuario autenticado desde el backend.
+  async actualizarTelefono(
+    telefono: string
+  ): Promise<UpdateTelefonoResponse> {
+    return api.put<UpdateTelefonoResponse>(
+      "/auth/telefono",
+      {
+        telefono,
+      }
+    );
+  }
 
-    return null;
+  async actualizarPerfil(
+    data: ActualizarPerfilDto
+  ): Promise<UpdatePerfilResponse> {
+    return api.put<UpdatePerfilResponse>(
+      "/auth/perfil",
+      data
+    );
+  }
+
+  /*
+   * =====================================================
+   * ELIMINAR CUENTA
+   * =====================================================
+   */
+
+  async eliminarCuenta(
+    passwordActual: string
+  ): Promise<DeleteAccountResponse> {
+    const response =
+      await api.delete<DeleteAccountResponse>(
+        "/auth/account",
+        {
+          passwordActual,
+        }
+      );
+
+    if (response.success) {
+      await removeToken();
+    }
+
+    return response;
   }
 }
 
-export const authService = new AuthService();
+export const authService =
+  new AuthService();

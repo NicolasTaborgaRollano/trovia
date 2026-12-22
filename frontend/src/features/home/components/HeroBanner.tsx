@@ -1,94 +1,377 @@
-import { ImageBackground, Pressable, StyleSheet, View } from "react-native";
-import { ChevronRight } from "lucide-react-native";
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
 
-import { AppText } from "@/components/Text/AppText";
-import { Theme } from "@/theme";
+import {
+  router,
+} from "expo-router";
+
+import {
+  ChevronRight,
+} from "lucide-react-native";
+
+import {
+  AppText,
+} from "@/components/Text/AppText";
+
+import {
+  Theme,
+} from "@/theme";
 
 export function HeroBanner() {
+  function handleExplore() {
+    router.push(
+      "/(tabs)/explore"
+    );
+  }
+
   return (
-    <ImageBackground
-      source={require("../../../../assets/images/hero-banner.png")}
-      imageStyle={styles.image}
-      style={styles.container}
+    <View
+      style={
+        styles.container
+      }
     >
-      <View style={styles.overlay} />
+      {/* IMAGEN */}
+      <Image
+        source={require(
+          "../../../../assets/images/Extras/hero-banner.png"
+        )}
+        resizeMode="cover"
+        style={
+          styles.heroImage
+        }
+      />
 
-      <View style={styles.content}>
+      {/* CAPA CLARA PARA EL TEXTO */}
+      <View
+        style={
+          styles.leftOverlay
+        }
+      />
+
+      {/* CONTENIDO */}
+      <View
+        style={
+          styles.content
+        }
+      >
+        <View
+          style={
+            styles.titleContainer
+          }
+        >
+          <AppText
+            weight="medium"
+            style={
+              styles.title
+            }
+          >
+            Inspírate
+          </AppText>
+
+          <AppText
+            weight="medium"
+            style={
+              styles.title
+            }
+          >
+            Descubre
+          </AppText>
+
+          <AppText
+            weight="medium"
+            style={
+              styles.titlePrimary
+            }
+          >
+            Compra Local
+          </AppText>
+        </View>
+
         <AppText
-            variant="small"
-            weight="light"
-            style={styles.title}
-            >
-            Inspirate{"\n"}Descubre{"\n"}Compra Local
+          style={
+            styles.subtitle
+          }
+        >
+          Miles de productos,{"\n"}
+          una sola app.
         </AppText>
 
-        <AppText style={styles.subtitle}>
-         Todo en un solo lugar
-        </AppText>
+        <Pressable
+          onPress={
+            handleExplore
+          }
+          style={({
+            pressed,
+          }) => [
+            styles.button,
 
-        <Pressable style={styles.button}>
-          <AppText style={styles.buttonText}>Explorar</AppText>
+            pressed &&
+              styles.buttonPressed,
+          ]}
+        >
+          <AppText
+            weight="medium"
+            style={
+              styles.buttonText
+            }
+          >
+            Explorar
+          </AppText>
 
           <ChevronRight
-            size={18}
-            color={Theme.colors.white}
+            size={19}
+            color="#FFFFFF"
+            strokeWidth={2}
           />
         </Pressable>
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    height: 190,
-    borderRadius: 24,
-    overflow: "hidden",
-    marginBottom: 20,
-    justifyContent: "flex-end",
-  },
+const styles =
+  StyleSheet.create({
+    /*
+     * ===================================================
+     * BANNER
+     * ===================================================
+     */
+    container: {
+      height:
+        190,
 
-  image: {
-    borderRadius: 24,
-  },
+      /*
+       * Antes estaba más separado.
+       * Bajamos el espacio blanco lateral.
+       */
+      marginHorizontal:
+        -5,
 
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.35)",
-  },
+      marginBottom:
+        22,
 
-  content: {
-    padding: 22,
-  },
+      /*
+       * Más cuadrado, menos redondeado.
+       */
+      borderRadius:
+        18,
 
-  title: {
-    color: Theme.colors.white,
-    fontSize: 20,
-    fontWeight: "700",
-    marginBottom: 8,
-  },
+      overflow:
+        "hidden",
 
-  subtitle: {
-    color: Theme.colors.white,
-    fontSize: 14,
-    lineHeight: 20,
-    opacity: 0.9,
-    marginBottom: 18,
-  },
+      position:
+        "relative",
 
-  button: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: Theme.colors.primary,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-    borderRadius: 14,
-  },
+      backgroundColor:
+        "#EFECE9",
+    },
 
-  buttonText: {
-    color: Theme.colors.white,
-    fontWeight: "600",
-  },
-});
+    /*
+     * ===================================================
+     * IMAGEN
+     * ===================================================
+     */
+    heroImage: {
+      position:
+        "absolute",
+
+      top:
+        0,
+
+      bottom:
+        0,
+
+      /*
+       * La movemos un poco para que la pareja
+       * siga viéndose bien dentro del banner.
+       */
+      right:
+        -50,
+
+      width:
+        "100%",
+
+      height:
+        "100%",
+    },
+
+    /*
+     * ===================================================
+     * OVERLAY IZQUIERDO
+     * ===================================================
+     */
+    leftOverlay: {
+      position:
+        "absolute",
+
+      top:
+        0,
+
+      bottom:
+        0,
+
+      left:
+        0,
+
+      width:
+        "0%",
+
+      backgroundColor:
+        "rgba(244, 241, 238, 0.88)",
+    },
+
+    /*
+     * ===================================================
+     * CONTENIDO
+     * ===================================================
+     */
+    content: {
+      position:
+        "absolute",
+
+      top:
+        0,
+
+      bottom:
+        0,
+
+      left:
+        0,
+
+      width:
+        "50%",
+
+      paddingLeft:
+        18,
+
+      paddingRight:
+        8,
+
+      paddingTop:
+        18,
+
+      paddingBottom:
+        18,
+
+      justifyContent:
+        "center",
+
+      alignItems:
+        "flex-start",
+    },
+
+    /*
+     * ===================================================
+     * TÍTULO
+     * ===================================================
+     */
+    titleContainer: {
+      marginBottom:
+        10,
+    },
+
+    title: {
+      fontSize:
+        22,
+
+      lineHeight:
+        24,
+
+      color:
+        "#151515",
+
+      letterSpacing:
+        -0.4,
+    },
+
+    titlePrimary: {
+      fontSize:
+        22,
+
+      lineHeight:
+        24,
+
+      color:
+        Theme.colors.primary,
+
+      letterSpacing:
+        -0.4,
+    },
+
+    /*
+     * ===================================================
+     * SUBTÍTULO
+     * ===================================================
+     */
+    subtitle: {
+      fontSize:
+        12,
+
+      lineHeight:
+        16,
+
+      color:
+        "#716C73",
+
+      marginBottom:
+        16,
+    },
+
+    /*
+     * ===================================================
+     * BOTÓN
+     * ===================================================
+     */
+    button: {
+      height:
+        40,
+
+      paddingHorizontal:
+        16,
+
+      borderRadius:
+        13,
+
+      backgroundColor:
+        "#151515",
+
+      flexDirection:
+        "row",
+
+      alignItems:
+        "center",
+
+      justifyContent:
+        "center",
+
+      gap:
+        7,
+    },
+
+    buttonPressed: {
+      opacity:
+        0.82,
+
+      transform: [
+        {
+          scale:
+            0.98,
+        },
+      ],
+    },
+
+    buttonText: {
+      fontSize:
+        13,
+
+      lineHeight:
+        17,
+
+      color:
+        "#FFFFFF",
+    },
+  });

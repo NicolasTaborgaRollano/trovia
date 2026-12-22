@@ -1,144 +1,401 @@
-import { ScrollView, StyleSheet, Pressable, View } from "react-native";
 import {
-  Utensils,
-  Coffee,
-  ShoppingBag,
-  Shirt,
-  Dumbbell,
-  Pizza,
-  Badge,
-  ShoppingCart,
-  BotOffIcon,
-  Footprints,
-  Gem,
-} from "lucide-react-native";
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
-import { AppText } from "@/components/Text/AppText";
-import { Theme } from "@/theme";
+import {
+  router,
+} from "expo-router";
 
-const categories = [
+import {
+  AppText,
+} from "@/components/Text/AppText";
+
+import {
+  Theme,
+} from "@/theme";
+
+/*
+ * =====================================================
+ * TIPOS
+ * =====================================================
+ */
+
+interface CategorySectionProps {
+  selected?: string;
+
+  onSelect?: (
+    category: string
+  ) => void;
+}
+
+type AudienceKey =
+  | "hombre"
+  | "mujer"
+  | "ninos";
+
+/*
+ * =====================================================
+ * AUDIENCIAS
+ * =====================================================
+ *
+ * Las imágenes se encuentran en:
+ *
+ * assets/images/Extras/
+ *
+ * Las categorías específicas se cargan desde
+ * PostgreSQL en /categorias/[audiencia].
+ * =====================================================
+ */
+
+const audiences = [
   {
-    id: "1",
-    title: "Ropa",
-    icon: Shirt,
+    key: "hombre" as AudienceKey,
+
+    label: "Hombre",
+
+    image: require(
+      "../../../../assets/images/Extras/Hombre.png"
+    ),
   },
+
   {
-    id: "2",
-    title: "Calzado",
-    icon: Footprints,
+    key: "mujer" as AudienceKey,
+
+    label: "Mujer",
+
+    image: require(
+      "../../../../assets/images/Extras/mujer.png"
+    ),
   },
+
   {
-    id: "3",
-    title: "Chamarras",
-    icon: Shirt,
-  },
-  {
-    id: "4",
-    title: "Accesorios",
-    icon: ShoppingBag,
-  },
-  {
-    id: "5",
-    title: "Gym",
-    icon: Dumbbell,
-  },
-  {
-    id: "6",
-    title: "Joyeria",
-    icon: Gem,
+    key: "ninos" as AudienceKey,
+
+    label: "Niños",
+
+    image: require(
+      "../../../../assets/images/Extras/Ninos.png"
+    ),
   },
 ];
 
-export function CategorySection() {
-  return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <AppText style={styles.title}>Categorías</AppText>
+/*
+ * =====================================================
+ * COMPONENTE
+ * =====================================================
+ */
 
-        <Pressable>
-          <AppText style={styles.seeAll}>Ver todo</AppText>
+export function CategorySection(
+  _props: CategorySectionProps
+) {
+  /*
+   * =====================================================
+   * ABRIR AUDIENCIA
+   * =====================================================
+   */
+
+  function handleAudiencePress(
+    audiencia: AudienceKey
+  ) {
+    router.push({
+      pathname:
+        "/categorias/[audiencia]",
+
+      params: {
+        audiencia,
+      },
+    });
+  }
+
+  /*
+   * =====================================================
+   * VER TODAS
+   * =====================================================
+   */
+
+  function handleSeeAllPress() {
+    router.push(
+      "/categories"
+    );
+  }
+
+  /*
+   * =====================================================
+   * UI
+   * =====================================================
+   */
+
+  return (
+    <View
+      style={
+        styles.container
+      }
+    >
+      {/*
+       * ===============================================
+       * HEADER
+       * ===============================================
+       */}
+
+      <View
+        style={
+          styles.header
+        }
+      >
+        <AppText
+          weight="bold"
+          style={
+            styles.title
+          }
+        >
+          Categorías
+        </AppText>
+
+        <Pressable
+          onPress={
+            handleSeeAllPress
+          }
+          hitSlop={
+            10
+          }
+          accessibilityRole="button"
+          accessibilityLabel="Ver todas las categorías"
+          style={({ pressed }) => [
+            pressed &&
+              styles.seeAllPressed,
+          ]}
+        >
+          <AppText
+            weight="medium"
+            style={
+              styles.seeAll
+            }
+          >
+            Ver todas
+          </AppText>
         </Pressable>
       </View>
 
+      {/*
+       * ===============================================
+       * AUDIENCIAS
+       * ===============================================
+       */}
+
       <ScrollView
         horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.list}
+        showsHorizontalScrollIndicator={
+          false
+        }
+        contentContainerStyle={
+          styles.list
+        }
       >
-        {categories.map((category) => {
-          const Icon = category.icon;
-
-          return (
+        {audiences.map(
+          (audience) => (
             <Pressable
-              key={category.id}
-              style={styles.card}
+              key={
+                audience.key
+              }
+              onPress={() =>
+                handleAudiencePress(
+                  audience.key
+                )
+              }
+              accessibilityRole="button"
+              accessibilityLabel={
+                `Explorar categorías de ${audience.label}`
+              }
+              style={({ pressed }) => [
+                styles.card,
+
+                pressed &&
+                  styles.cardPressed,
+              ]}
             >
-              <View style={styles.iconContainer}>
-                <Icon
-                  size={26}
-                  color={Theme.colors.primary}
+              {/*
+               * ===================================
+               * IMAGEN
+               * ===================================
+               */}
+
+              <View
+                style={
+                  styles.imageContainer
+                }
+              >
+                <Image
+                  source={
+                    audience.image
+                  }
+                  resizeMode="cover"
+                  style={
+                    styles.categoryImage
+                  }
                 />
               </View>
 
-              <AppText style={styles.name}>
-                {category.title}
+              {/*
+               * ===================================
+               * NOMBRE
+               * ===================================
+               */}
+
+              <AppText
+                numberOfLines={
+                  1
+                }
+                weight="medium"
+                style={
+                  styles.name
+                }
+              >
+                {
+                  audience.label
+                }
               </AppText>
             </Pressable>
-          );
-        })}
+          )
+        )}
       </ScrollView>
     </View>
   );
 }
 
+/*
+ * =====================================================
+ * ESTILOS
+ * =====================================================
+ */
+
 const styles = StyleSheet.create({
+  /*
+   * ===================================================
+   * CONTENEDOR
+   * ===================================================
+   */
+
   container: {
-    marginBottom: 32,
+    width: "100%",
+
+    marginBottom: 30,
   },
+
+  /*
+   * ===================================================
+   * HEADER
+   * ===================================================
+   */
 
   header: {
     flexDirection: "row",
+
     justifyContent: "space-between",
+
     alignItems: "center",
-    marginBottom: 18,
+
+    marginBottom: 16,
   },
 
   title: {
     fontSize: 20,
-    fontWeight: "700",
+
     color: Theme.colors.text,
   },
 
   seeAll: {
+    fontSize: 13,
+
     color: Theme.colors.primary,
-    fontWeight: "600",
   },
+
+  seeAllPressed: {
+    opacity: 0.55,
+  },
+
+  /*
+   * ===================================================
+   * LISTA
+   * ===================================================
+   */
 
   list: {
     paddingRight: 16,
+
+    gap: 12,
   },
+
+  /*
+   * ===================================================
+   * TARJETA
+   * ===================================================
+   */
 
   card: {
-    width: 92,
+    width: 100,
+
     alignItems: "center",
-    marginRight: 8,
   },
 
-  iconContainer: {
-    width: 72,
-    height: 72,
-    borderRadius: 50,
-    backgroundColor: Theme.colors.catback,
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 5,
-    borderWidth: 1,
-    borderColor: Theme.colors.border,
+  cardPressed: {
+    opacity: 0.65,
+
+    transform: [
+      {
+        scale: 0.97,
+      },
+    ],
   },
+
+  /*
+   * ===================================================
+   * IMAGEN
+   * ===================================================
+   */
+
+  imageContainer: {
+    width: 88,
+
+    height: 88,
+
+    borderRadius: 44,
+
+    overflow: "hidden",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+
+    marginBottom: 8,
+
+    backgroundColor: Theme.colors.white,
+  },
+
+  categoryImage: {
+    width: "100%",
+
+    height: "100%",
+  },
+
+  /*
+   * ===================================================
+   * NOMBRE
+   * ===================================================
+   */
 
   name: {
+    width: "100%",
+
     textAlign: "center",
+
     fontSize: 13,
+
+    lineHeight: 18,
+
     color: Theme.colors.text,
   },
 });

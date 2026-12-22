@@ -1,5 +1,10 @@
-import { ReactNode, useState } from "react";
 import {
+  ReactNode,
+  useState,
+} from "react";
+
+import {
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -10,7 +15,8 @@ import {
 import { AppText } from "@/components/Text";
 import { Theme } from "@/theme";
 
-interface InputProps extends TextInputProps {
+interface InputProps
+  extends TextInputProps {
   label?: string;
   error?: string;
   helperText?: string;
@@ -37,7 +43,10 @@ export function Input({
 
   ...props
 }: InputProps) {
-  const [focused, setFocused] = useState(false);
+  const [
+    focused,
+    setFocused,
+  ] = useState(false);
 
   return (
     <View style={styles.wrapper}>
@@ -55,36 +64,61 @@ export function Input({
       <View
         style={[
           styles.container,
-          focused && styles.focused,
-          !!error && styles.error,
+
+          focused &&
+            styles.focused,
+
+          !!error &&
+            styles.error,
         ]}
       >
         {leftIcon && (
-          <View style={styles.leftIcon}>
+          <View
+            style={
+              styles.leftIcon
+            }
+          >
             {leftIcon}
           </View>
         )}
 
         <TextInput
           {...props}
-          style={[styles.input, style]}
+          style={[
+            styles.input,
+
+            Platform.OS === "web"
+              ? ({
+                  outline: "none",
+                } as any)
+              : null,
+
+            style,
+          ]}
           placeholderTextColor={
-            Theme.colors.textSecondary
+            Theme.colors
+              .textSecondary
           }
           onFocus={(e) => {
             setFocused(true);
+
             onFocus?.(e);
           }}
           onBlur={(e) => {
             setFocused(false);
+
             onBlur?.(e);
           }}
         />
 
         {rightIcon && (
           <Pressable
-            onPress={onRightIconPress}
-            style={styles.rightIcon}
+            onPress={
+              onRightIconPress
+            }
+            style={
+              styles.rightIcon
+            }
             hitSlop={10}
           >
             {rightIcon}
@@ -95,79 +129,119 @@ export function Input({
       {!!error && (
         <AppText
           variant="caption"
-          style={styles.errorText}
+          style={
+            styles.errorText
+          }
         >
           {error}
         </AppText>
       )}
 
-      {!error && helperText && (
-        <AppText
-          variant="small"
-          style={styles.helperText}
-        >
-          {helperText}
-        </AppText>
-      )}
+      {!error &&
+        helperText && (
+          <AppText
+            variant="small"
+            style={
+              styles.helperText
+            }
+          >
+            {helperText}
+          </AppText>
+        )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  wrapper: {
-    marginBottom: Theme.spacing.md,
-  },
+const styles =
+  StyleSheet.create({
+    wrapper: {
+      marginBottom:
+        Theme.spacing.md,
+    },
 
-  label: {
-    marginBottom: Theme.spacing.xs,
-    color: Theme.colors.text,
-  },
+    label: {
+      marginBottom:
+        Theme.spacing.xs,
 
-  container: {
-    height: 40,
-    borderWidth: 1,
-    borderColor: Theme.colors.border,
-    borderRadius: Theme.radius.lg,
-    paddingHorizontal: Theme.spacing.sm,
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Theme.colors.white,
-  },
+      color:
+        Theme.colors.text,
+    },
 
-  focused: {
-    borderColor: Theme.colors.primary,
-  },
+    container: {
+      height: 35,
 
-  error: {
-    borderColor: Theme.colors.error,
-  },
+      borderWidth: 2,
 
-  leftIcon: {
-    marginRight: Theme.spacing.xs,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+      borderColor:
+        Theme.colors.border,
 
-  rightIcon: {
-    marginLeft: Theme.spacing.xs,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+      borderRadius: 30,
 
-  input: {
-    flex: 1,
-    color: Theme.colors.text,
-    fontSize: 15,
-    fontFamily: "SpaceGrotesk_400Regular",
-  },
+      paddingHorizontal:
+        Theme.spacing.sm,
 
-  errorText: {
-    marginTop: 4,
-    color: Theme.colors.error,
-  },
+      flexDirection: "row",
 
-  helperText: {
-    marginTop: 4,
-    color: Theme.colors.textSecondary,
-  },
-});
+      alignItems: "center",
+
+      backgroundColor:
+        Theme.colors.white,
+    },
+
+    focused: {
+      borderColor:
+        Theme.colors.primary,
+    },
+
+    error: {
+      borderColor:
+        Theme.colors.error,
+    },
+
+    leftIcon: {
+      marginRight:
+        Theme.spacing.xs,
+
+      alignItems: "center",
+
+      justifyContent:
+        "center",
+    },
+
+    rightIcon: {
+      marginLeft:
+        Theme.spacing.xs,
+
+      alignItems: "center",
+
+      justifyContent:
+        "center",
+    },
+
+    input: {
+      flex: 1,
+
+      color:
+        Theme.colors.text,
+
+      fontSize: 12,
+
+      fontFamily:
+        "SpaceGrotesk_400Regular",
+    },
+
+    errorText: {
+      marginTop: 4,
+
+      color:
+        Theme.colors.error,
+    },
+
+    helperText: {
+      marginTop: 4,
+
+      color:
+        Theme.colors
+          .textSecondary,
+    },
+  });

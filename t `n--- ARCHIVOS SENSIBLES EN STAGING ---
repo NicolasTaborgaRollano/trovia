@@ -1,0 +1,454 @@
+ .gitignore                                         |   77 [32m+[m
+ AGENTS.md                                          |  134 [32m+[m
+ AUDITORIA_TECNICA_TROVIA.md                        |  323 [32m++[m
+ INFORME_CAMBIOS_TIENDA_TROVIA.md                   |  158 [32m+[m
+ backend/.env.example                               |   22 [32m+[m
+ ...uct_details_inventory_reviews_features.down.sql |   52 [32m+[m
+ ..._details_inventory_reviews_features.rollback.md |   50 [32m+[m
+ ..._product_details_inventory_reviews_features.sql |   37 [32m+[m
+ .../202611060002_pedido_idempotency.down.sql       |   21 [32m+[m
+ .../migrations/202611060002_pedido_idempotency.sql |   20 [32m+[m
+ .../202612210001_commercial_hierarchy.down.sql     |   29 [32m+[m
+ .../202612210001_commercial_hierarchy.sql          |   78 [32m+[m
+ ...2612210002_purchases_and_branch_orders.down.sql |   34 [32m+[m
+ .../202612210002_purchases_and_branch_orders.sql   |   52 [32m+[m
+ .../202612210003_delivery_trips.down.sql           |   21 [32m+[m
+ backend/migrations/202612210003_delivery_trips.sql |   29 [32m+[m
+ ...2210004_financial_ledger_and_fee_rules.down.sql |   30 [32m+[m
+ ...202612210004_financial_ledger_and_fee_rules.sql |  160 [32m+[m
+ ...yment_transactions_allocations_refunds.down.sql |   31 [32m+[m
+ ...05_payment_transactions_allocations_refunds.sql |  137 [32m+[m
+ ...202612210006_cash_and_shop_settlements.down.sql |   32 [32m+[m
+ .../202612210006_cash_and_shop_settlements.sql     |  136 [32m+[m
+ backend/package-lock.json                          | 2492 [32m++++++++++++++++[m
+ backend/package.json                               |   40 [32m+[m
+ backend/src/config/database.ts                     |   19 [32m+[m
+ backend/src/config/inventory.ts                    |   43 [32m+[m
+ .../src/controllers/visual-search.controller.ts    |  122 [32m+[m
+ backend/src/mcp/database-errors.mts                |   18 [32m+[m
+ backend/src/mcp/server.mts                         |  313 [32m++[m
+ backend/src/mcp/sql-guard.mts                      |  412 [32m+++[m
+ backend/src/middleware/auth.middleware.ts          |  155 [32m+[m
+ backend/src/middleware/upload.middleware.ts        |   92 [32m+[m
+ backend/src/models/alerta.model.ts                 |  354 [32m+++[m
+ backend/src/models/carrito.model.ts                |  432 [32m+++[m
+ backend/src/models/categoria.model.ts              |  289 [32m++[m
+ backend/src/models/comercio.model.ts               |  158 [32m+[m
+ backend/src/models/direccion.model.ts              |  243 [32m++[m
+ backend/src/models/entrega.model.ts                |  174 [32m++[m
+ backend/src/models/favorito.model.ts               |  188 [32m++[m
+ backend/src/models/metodo-pago.model.ts            |  425 [32m+++[m
+ backend/src/models/notificacion.model.ts           |   14 [32m+[m
+ backend/src/models/pedido.model.ts                 |  374 [32m+++[m
+ backend/src/models/producto.model.ts               |  562 [32m++++[m
+ backend/src/models/user.model.ts                   |  259 [32m++[m
+ backend/src/routes/alerta.routes.ts                |  357 [32m+++[m
+ backend/src/routes/auth.routes.ts                  |  430 [32m+++[m
+ backend/src/routes/carrito.routes.ts               |  313 [32m++[m
+ backend/src/routes/categoria.routes.ts             |  153 [32m+[m
+ backend/src/routes/comercio.routes.ts              |   62 [32m+[m
+ backend/src/routes/direccion.routes.ts             |  303 [32m++[m
+ backend/src/routes/entrega.routes.ts               |  120 [32m+[m
+ backend/src/routes/favorito.routes.ts              |  233 [32m++[m
+ backend/src/routes/metodo-pago.routes.ts           |  332 [32m+++[m
+ backend/src/routes/notificacion.routes.ts          |   92 [32m+[m
+ backend/src/routes/pedido.routes.ts                |  448 [32m+++[m
+ backend/src/routes/producto.routes.ts              |  141 [32m+[m
+ backend/src/routes/visual-search.routes.ts         |   59 [32m+[m
+ backend/src/server.ts                              |  572 [32m++++[m
+ backend/src/services/alerta.service.ts             |  170 [32m++[m
+ backend/src/services/auth.service.ts               |  437 [32m+++[m
+ backend/src/services/carrito.service.ts            |   78 [32m+[m
+ backend/src/services/categoria.service.ts          |   83 [32m+[m
+ backend/src/services/comercio.service.ts           |   28 [32m+[m
+ backend/src/services/direccion.service.ts          |  144 [32m+[m
+ backend/src/services/entrega.service.ts            |  179 [32m++[m
+ backend/src/services/favorito.service.ts           |   64 [32m+[m
+ backend/src/services/metodo-pago.service.ts        |  341 [32m+++[m
+ backend/src/services/notificacion.service.ts       |  126 [32m+[m
+ backend/src/services/pedido.service.ts             | 1051 [32m+++++++[m
+ backend/src/services/producto.service.ts           |   53 [32m+[m
+ backend/src/services/visual-search.service.ts      |  286 [32m++[m
+ backend/tests/integration/README.md                |   23 [32m+[m
+ .../tests/integration/pedido.integration.test.mts  |  427 [32m+++[m
+ backend/tests/inventory/inventory.test.mts         |   38 [32m+[m
+ backend/tests/mcp/sql-guard.test.mts               |  271 [32m++[m
+ backend/tsconfig.json                              |   19 [32m+[m
+ docs/auditoria-base-datos.md                       |  144 [32m+[m
+ docs/auditoria-catalogo-resenas.md                 |  153 [32m+[m
+ docs/plan-arquitectura-comercial-financiera.md     |  117 [32m+[m
+ frontend/.env.example                              |    1 [32m+[m
+ frontend/app.json                                  |   19 [32m+[m[31m-[m
+ frontend/assets/images/Accesorios2.png             |  Bin [31m0[m -> [32m301287[m bytes
+ frontend/assets/images/Anillo2.png                 |  Bin [31m0[m -> [32m389053[m bytes
+ frontend/assets/images/Aro2.png                    |  Bin [31m0[m -> [32m429507[m bytes
+ frontend/assets/images/Bebes2.png                  |  Bin [31m0[m -> [32m315248[m bytes
+ frontend/assets/images/Belleza2.png                |  Bin [31m0[m -> [32m219897[m bytes
+ frontend/assets/images/Blazer2.png                 |  Bin [31m0[m -> [32m549659[m bytes
+ frontend/assets/images/Blusa2.png                  |  Bin [31m0[m -> [32m392926[m bytes
+ frontend/assets/images/Bolsos2.png                 |  Bin [31m0[m -> [32m287374[m bytes
+ frontend/assets/images/Bota2.png                   |  Bin [31m0[m -> [32m463108[m bytes
+ frontend/assets/images/Calzado2.png                |  Bin [31m0[m -> [32m333250[m bytes
+ frontend/assets/images/Camara.png                  |  Bin [31m0[m -> [32m1516754[m bytes
+ frontend/assets/images/Camisa2.png                 |  Bin [31m0[m -> [32m396349[m bytes
+ frontend/assets/images/Chamarras2.png              |  Bin [31m0[m -> [32m358466[m bytes
+ frontend/assets/images/Conjunto2.png               |  Bin [31m0[m -> [32m311566[m bytes
+ frontend/assets/images/Cuidado2.png                |  Bin [31m0[m -> [32m515373[m bytes
+ frontend/assets/images/Deporte2.png                |  Bin [31m0[m -> [32m977163[m bytes
+ frontend/assets/images/Extras/CatHombre.png        |  Bin [31m0[m -> [32m113393[m bytes
+ frontend/assets/images/Extras/CatMujer.png         |  Bin [31m0[m -> [32m141149[m bytes
+ frontend/assets/images/Extras/CatNinos.png         |  Bin [31m0[m -> [32m115728[m bytes
+ frontend/assets/images/Extras/Config.png           |  Bin [31m0[m -> [32m832575[m bytes
+ frontend/assets/images/Extras/Direccion.png        |  Bin [31m0[m -> [32m808962[m bytes
+ frontend/assets/images/Extras/Editar.png           |  Bin [31m0[m -> [32m1012443[m bytes
+ frontend/assets/images/Extras/Empty.png            |  Bin [31m0[m -> [32m416323[m bytes
+ frontend/assets/images/Extras/Hombre.png           |  Bin [31m0[m -> [32m44154[m bytes
+ frontend/assets/images/Extras/Ninos.png            |  Bin [31m0[m -> [32m59953[m bytes
+ frontend/assets/images/Extras/Perfil.png           |  Bin [31m0[m -> [32m22963[m bytes
+ frontend/assets/images/Extras/Seguro.png           |  Bin [31m0[m -> [32m809507[m bytes
+ frontend/assets/images/Extras/Unisex.png           |  Bin [31m0[m -> [32m2038148[m bytes
+ frontend/assets/images/Extras/campana.png          |  Bin [31m0[m -> [32m881936[m bytes
+ frontend/assets/images/Extras/campana2             |  Bin [31m0[m -> [32m694248[m bytes
+ frontend/assets/images/Extras/campana2.png         |  Bin [31m0[m -> [32m694248[m bytes
+ frontend/assets/images/Extras/campana3.png         |  Bin [31m0[m -> [32m898606[m bytes
+ frontend/assets/images/Extras/direccion-vacia.png  |  Bin [31m0[m -> [32m1309523[m bytes
+ frontend/assets/images/Extras/favorito.png         |  Bin [31m0[m -> [32m1258525[m bytes
+ frontend/assets/images/Extras/hero-banner.png      |  Bin [31m0[m -> [32m112784[m bytes
+ frontend/assets/images/Extras/historial.png        |  Bin [31m0[m -> [32m1325177[m bytes
+ frontend/assets/images/Extras/images.png           |  Bin [31m0[m -> [32m144[m bytes
+ frontend/assets/images/Extras/mapa.png             |  Bin [31m0[m -> [32m140562[m bytes
+ frontend/assets/images/Extras/mujer.png            |  Bin [31m0[m -> [32m77867[m bytes
+ frontend/assets/images/{ => Extras}/nike.png       |  Bin
+ frontend/assets/images/Extras/trovia.png           |  Bin [31m0[m -> [32m497710[m bytes
+ frontend/assets/images/Falda2.png                  |  Bin [31m0[m -> [32m334267[m bytes
+ frontend/assets/images/Hombres/Anillo.png          |  Bin [31m0[m -> [32m114094[m bytes
+ frontend/assets/images/Hombres/Aro.png             |  Bin [31m0[m -> [32m74953[m bytes
+ frontend/assets/images/Hombres/Billetera.png       |  Bin [31m0[m -> [32m102093[m bytes
+ frontend/assets/images/Hombres/Blazer.png          |  Bin [31m0[m -> [32m128129[m bytes
+ frontend/assets/images/Hombres/Bolso.png           |  Bin [31m0[m -> [32m99981[m bytes
+ frontend/assets/images/Hombres/Botin.png           |  Bin [31m0[m -> [32m135767[m bytes
+ frontend/assets/images/Hombres/Cadena.png          |  Bin [31m0[m -> [32m75554[m bytes
+ frontend/assets/images/Hombres/Camisa.png          |  Bin [31m0[m -> [32m441091[m bytes
+ frontend/assets/images/Hombres/Chaleco.png         |  Bin [31m0[m -> [32m116066[m bytes
+ frontend/assets/images/Hombres/Chamarra.png        |  Bin [31m0[m -> [32m120012[m bytes
+ frontend/assets/images/Hombres/Cinturon.png        |  Bin [31m0[m -> [32m135845[m bytes
+ frontend/assets/images/Hombres/Conjunto.png        |  Bin [31m0[m -> [32m108779[m bytes
+ frontend/assets/images/Hombres/Croc.png            |  Bin [31m0[m -> [32m143661[m bytes
+ frontend/assets/images/Hombres/Gafa.png            |  Bin [31m0[m -> [32m116907[m bytes
+ frontend/assets/images/Hombres/Gorra.png           |  Bin [31m0[m -> [32m117956[m bytes
+ frontend/assets/images/Hombres/Hoodie.png          |  Bin [31m0[m -> [32m117725[m bytes
+ frontend/assets/images/Hombres/Manilla.png         |  Bin [31m0[m -> [32m79728[m bytes
+ frontend/assets/images/Hombres/Mocasin.png         |  Bin [31m0[m -> [32m123587[m bytes
+ frontend/assets/images/Hombres/Mochila.png         |  Bin [31m0[m -> [32m93186[m bytes
+ frontend/assets/images/Hombres/Ofertas.png         |  Bin [31m0[m -> [32m916476[m bytes
+ frontend/assets/images/Hombres/Pantalon.png        |  Bin [31m0[m -> [32m81506[m bytes
+ frontend/assets/images/Hombres/Perfumes.png        |  Bin [31m0[m -> [32m105011[m bytes
+ frontend/assets/images/Hombres/Piscina.png         |  Bin [31m0[m -> [32m121744[m bytes
+ frontend/assets/images/Hombres/Polera.png          |  Bin [31m0[m -> [32m427204[m bytes
+ frontend/assets/images/Hombres/Polo.png            |  Bin [31m0[m -> [32m383627[m bytes
+ frontend/assets/images/Hombres/Reloj.png           |  Bin [31m0[m -> [32m215650[m bytes
+ frontend/assets/images/Hombres/Ropa_Deportiva.png  |  Bin [31m0[m -> [32m113641[m bytes
+ frontend/assets/images/Hombres/Ropa_Interior.png   |  Bin [31m0[m -> [32m95957[m bytes
+ frontend/assets/images/Hombres/Short.png           |  Bin [31m0[m -> [32m84630[m bytes
+ frontend/assets/images/Hombres/Tenis.png           |  Bin [31m0[m -> [32m144621[m bytes
+ frontend/assets/images/Hombres/Traje.png           |  Bin [31m0[m -> [32m139118[m bytes
+ frontend/assets/images/Hombres/Zapatilla.png       |  Bin [31m0[m -> [32m146315[m bytes
+ frontend/assets/images/Hombres/Zapato.png          |  Bin [31m0[m -> [32m108142[m bytes
+ frontend/assets/images/Hoodie2.png                 |  Bin [31m0[m -> [32m425459[m bytes
+ frontend/assets/images/Interior2.png               |  Bin [31m0[m -> [32m370861[m bytes
+ frontend/assets/images/Joyeria2.png                |  Bin [31m0[m -> [32m960615[m bytes
+ frontend/assets/images/Lentes2.png                 |  Bin [31m0[m -> [32m956147[m bytes
+ frontend/assets/images/Manilla2.png                |  Bin [31m0[m -> [32m339148[m bytes
+ frontend/assets/images/Maquillaje2.png             |  Bin [31m0[m -> [32m565511[m bytes
+ frontend/assets/images/Mocasin2.png                |  Bin [31m0[m -> [32m364266[m bytes
+ frontend/assets/images/Mochilas2.png               |  Bin [31m0[m -> [32m331473[m bytes
+ frontend/assets/images/Mujeres/Anillo.png          |  Bin [31m0[m -> [32m113727[m bytes
+ frontend/assets/images/Mujeres/Aro.png             |  Bin [31m0[m -> [32m119974[m bytes
+ frontend/assets/images/Mujeres/Billetera.png       |  Bin [31m0[m -> [32m102142[m bytes
+ frontend/assets/images/Mujeres/Blazer.png          |  Bin [31m0[m -> [32m127210[m bytes
+ frontend/assets/images/Mujeres/Blusa.png           |  Bin [31m0[m -> [32m554601[m bytes
+ frontend/assets/images/Mujeres/Bota.png            |  Bin [31m0[m -> [32m132588[m bytes
+ frontend/assets/images/Mujeres/Cadena.png          |  Bin [31m0[m -> [32m87333[m bytes
+ frontend/assets/images/Mujeres/Camisa.png          |  Bin [31m0[m -> [32m503711[m bytes
+ frontend/assets/images/Mujeres/Cartera.png         |  Bin [31m0[m -> [32m118781[m bytes
+ frontend/assets/images/Mujeres/Chamarra.png        |  Bin [31m0[m -> [32m131577[m bytes
+ frontend/assets/images/Mujeres/Cinturon.png        |  Bin [31m0[m -> [32m121535[m bytes
+ frontend/assets/images/Mujeres/Conjunto.png        |  Bin [31m0[m -> [32m112796[m bytes
+ frontend/assets/images/Mujeres/Croc.png            |  Bin [31m0[m -> [32m187643[m bytes
+ .../assets/images/Mujeres/Cuidado_Personal.png     |  Bin [31m0[m -> [32m131054[m bytes
+ frontend/assets/images/Mujeres/Falda.png           |  Bin [31m0[m -> [32m108301[m bytes
+ frontend/assets/images/Mujeres/Gafas.png           |  Bin [31m0[m -> [32m100959[m bytes
+ frontend/assets/images/Mujeres/Gorra.png           |  Bin [31m0[m -> [32m130749[m bytes
+ frontend/assets/images/Mujeres/Hoodie.png          |  Bin [31m0[m -> [32m116702[m bytes
+ frontend/assets/images/Mujeres/Manilla.png         |  Bin [31m0[m -> [32m118044[m bytes
+ frontend/assets/images/Mujeres/Maquillaje.png      |  Bin [31m0[m -> [32m129815[m bytes
+ frontend/assets/images/Mujeres/Mochila.png         |  Bin [31m0[m -> [32m119036[m bytes
+ frontend/assets/images/Mujeres/Ofertas.png         |  Bin [31m0[m -> [32m916476[m bytes
+ frontend/assets/images/Mujeres/Pantalon.png        |  Bin [31m0[m -> [32m416930[m bytes
+ frontend/assets/images/Mujeres/Perfume.png         |  Bin [31m0[m -> [32m134397[m bytes
+ frontend/assets/images/Mujeres/Piscina.png         |  Bin [31m0[m -> [32m132798[m bytes
+ frontend/assets/images/Mujeres/Polera.png          |  Bin [31m0[m -> [32m453039[m bytes
+ frontend/assets/images/Mujeres/Reloj.png           |  Bin [31m0[m -> [32m231813[m bytes
+ frontend/assets/images/Mujeres/Ropa_Deportiva.png  |  Bin [31m0[m -> [32m131800[m bytes
+ frontend/assets/images/Mujeres/Ropa_Interior.png   |  Bin [31m0[m -> [32m112807[m bytes
+ frontend/assets/images/Mujeres/Sandalia.png        |  Bin [31m0[m -> [32m149265[m bytes
+ frontend/assets/images/Mujeres/Short.png           |  Bin [31m0[m -> [32m94076[m bytes
+ frontend/assets/images/Mujeres/Taco.png            |  Bin [31m0[m -> [32m162192[m bytes
+ frontend/assets/images/Mujeres/Tenis.png           |  Bin [31m0[m -> [32m222330[m bytes
+ frontend/assets/images/Mujeres/Vestido.png         |  Bin [31m0[m -> [32m83546[m bytes
+ frontend/assets/images/Mujeres/Zapatos.png         |  Bin [31m0[m -> [32m156637[m bytes
+ frontend/assets/images/Ninos/Anillos.png           |  Bin [31m0[m -> [32m97362[m bytes
+ frontend/assets/images/Ninos/Aros.png              |  Bin [31m0[m -> [32m90990[m bytes
+ frontend/assets/images/Ninos/Bodies.png            |  Bin [31m0[m -> [32m128941[m bytes
+ frontend/assets/images/Ninos/Bolsos.png            |  Bin [31m0[m -> [32m150885[m bytes
+ frontend/assets/images/Ninos/Botines.png           |  Bin [31m0[m -> [32m166109[m bytes
+ frontend/assets/images/Ninos/Cadenas.png           |  Bin [31m0[m -> [32m65294[m bytes
+ frontend/assets/images/Ninos/Camisas.png           |  Bin [31m0[m -> [32m115870[m bytes
+ frontend/assets/images/Ninos/Chalecos.png          |  Bin [31m0[m -> [32m126273[m bytes
+ frontend/assets/images/Ninos/Chamarras.png         |  Bin [31m0[m -> [32m143058[m bytes
+ frontend/assets/images/Ninos/Cinturones.png        |  Bin [31m0[m -> [32m131410[m bytes
+ frontend/assets/images/Ninos/Conjuntos.png         |  Bin [31m0[m -> [32m119186[m bytes
+ frontend/assets/images/Ninos/Crocs.png             |  Bin [31m0[m -> [32m172123[m bytes
+ frontend/assets/images/Ninos/Faldas.png            |  Bin [31m0[m -> [32m102244[m bytes
+ frontend/assets/images/Ninos/Gafas.png             |  Bin [31m0[m -> [32m123409[m bytes
+ frontend/assets/images/Ninos/Gorras.png            |  Bin [31m0[m -> [32m105070[m bytes
+ frontend/assets/images/Ninos/Hoodies.png           |  Bin [31m0[m -> [32m131705[m bytes
+ frontend/assets/images/Ninos/Manillas.png          |  Bin [31m0[m -> [32m86126[m bytes
+ frontend/assets/images/Ninos/Mochilas.png          |  Bin [31m0[m -> [32m139936[m bytes
+ frontend/assets/images/Ninos/Ofertas.png           |  Bin [31m0[m -> [32m916476[m bytes
+ frontend/assets/images/Ninos/Pantalones.png        |  Bin [31m0[m -> [32m109030[m bytes
+ frontend/assets/images/Ninos/Perfumes.png          |  Bin [31m0[m -> [32m134133[m bytes
+ frontend/assets/images/Ninos/Pijamas.png           |  Bin [31m0[m -> [32m96840[m bytes
+ frontend/assets/images/Ninos/Piscina.png           |  Bin [31m0[m -> [32m107655[m bytes
+ frontend/assets/images/Ninos/Poleras.png           |  Bin [31m0[m -> [32m101703[m bytes
+ frontend/assets/images/Ninos/Polos.png             |  Bin [31m0[m -> [32m118728[m bytes
+ frontend/assets/images/Ninos/Relojes.png           |  Bin [31m0[m -> [32m158855[m bytes
+ frontend/assets/images/Ninos/Ropa_Deportiva.png    |  Bin [31m0[m -> [32m112122[m bytes
+ frontend/assets/images/Ninos/Ropa_Interior.png     |  Bin [31m0[m -> [32m88773[m bytes
+ frontend/assets/images/Ninos/Sandalias.png         |  Bin [31m0[m -> [32m158228[m bytes
+ frontend/assets/images/Ninos/Shorts.png            |  Bin [31m0[m -> [32m118996[m bytes
+ frontend/assets/images/Ninos/Tenis.png             |  Bin [31m0[m -> [32m152487[m bytes
+ frontend/assets/images/Ninos/Vestidos.png          |  Bin [31m0[m -> [32m107466[m bytes
+ frontend/assets/images/Ninos/Zapatillas.png        |  Bin [31m0[m -> [32m131745[m bytes
+ frontend/assets/images/Ninos/Zapatos.png           |  Bin [31m0[m -> [32m136415[m bytes
+ frontend/assets/images/Ofertas.png                 |  Bin [31m0[m -> [32m1139271[m bytes
+ frontend/assets/images/Ofertas2.png                |  Bin [31m0[m -> [32m1006747[m bytes
+ frontend/assets/images/Pantalones2.png             |  Bin [31m0[m -> [32m307570[m bytes
+ frontend/assets/images/Relojes2.png                |  Bin [31m0[m -> [32m930823[m bytes
+ frontend/assets/images/Ropa2.png                   |  Bin [31m0[m -> [32m337418[m bytes
+ frontend/assets/images/Sandalia2.png               |  Bin [31m0[m -> [32m340094[m bytes
+ frontend/assets/images/Short2.png                  |  Bin [31m0[m -> [32m385315[m bytes
+ frontend/assets/images/Taco2.png                   |  Bin [31m0[m -> [32m405731[m bytes
+ frontend/assets/images/Top2.png                    |  Bin [31m0[m -> [32m414877[m bytes
+ frontend/assets/images/Traje2.png                  |  Bin [31m0[m -> [32m380161[m bytes
+ "frontend/assets/images/TrajeBa\303\261o2.png"     |  Bin [31m0[m -> [32m531381[m bytes
+ frontend/assets/images/Vestido2.png                |  Bin [31m0[m -> [32m302145[m bytes
+ frontend/assets/images/Zapatilla2.png              |  Bin [31m0[m -> [32m419059[m bytes
+ frontend/assets/images/hero-banner.png             |  Bin [31m91109[m -> [32m0[m bytes
+ frontend/assets/images/trovia.png                  |  Bin [31m81402[m -> [32m0[m bytes
+ frontend/eas.json                                  |   21 [32m+[m
+ frontend/package-lock.json                         |  111 [32m+[m[31m-[m
+ frontend/package.json                              |   10 [32m+[m[31m-[m
+ frontend/src/app/(auth)/login.tsx                  |  680 [32m++++[m[31m-[m
+ frontend/src/app/(auth)/register.tsx               |  879 [32m++++[m[31m--[m
+ frontend/src/app/(auth)/splash.tsx                 | 1095 [32m++++++[m[31m-[m
+ frontend/src/app/(auth)/welcome.tsx                |   89 [32m+[m[31m-[m
+ frontend/src/app/(tabs)/_layout.tsx                |  714 [32m++++[m[31m-[m
+ frontend/src/app/(tabs)/camera.tsx                 |   19 [32m+[m[31m-[m
+ frontend/src/app/(tabs)/explore.tsx                |   85 [32m+[m[31m-[m
+ frontend/src/app/(tabs)/home.tsx                   | 2052 [32m++++++++++++[m[31m-[m
+ frontend/src/app/(tabs)/notifications.tsx          |  347 [32m++[m[31m-[m
+ frontend/src/app/(tabs)/profile.tsx                |  153 [32m+[m[31m-[m
+ frontend/src/app/_layout.tsx                       |   24 [32m+[m[31m-[m
+ frontend/src/app/alerta/[id].tsx                   | 1257 [32m++++++++[m
+ frontend/src/app/ayuda-soporte.tsx                 |  750 [32m+++++[m
+ frontend/src/app/carrito.tsx                       |  545 [32m++++[m
+ frontend/src/app/categoria/[categoria].tsx         | 1224 [32m++++++++[m
+ frontend/src/app/categorias/[audiencia].tsx        |  973 [32m++++++[m
+ frontend/src/app/categories.tsx                    |  411 [32m+++[m
+ frontend/src/app/checkout.tsx                      |  300 [32m++[m
+ frontend/src/app/comercio/[id].tsx                 |  841 [32m++++++[m
+ .../src/app/comercio/categoria/[categoria].tsx     |  990 [32m+++++++[m
+ frontend/src/app/comercio/ubicacion/[id].tsx       |  679 [32m+++++[m
+ frontend/src/app/comercios.tsx                     |  377 [32m+++[m
+ frontend/src/app/configuracion.tsx                 |  914 [32m++++++[m
+ frontend/src/app/crear-alerta.tsx                  |  543 [32m++++[m
+ frontend/src/app/direccion/nueva.tsx               | 1000 [32m+++++++[m
+ frontend/src/app/direcciones.tsx                   | 1068 [32m+++++++[m
+ frontend/src/app/editar-perfil.tsx                 |  542 [32m++++[m
+ frontend/src/app/favoritos.tsx                     |  408 [32m+++[m
+ frontend/src/app/filtros.tsx                       |  842 [32m++++++[m
+ frontend/src/app/metodos-pago.tsx                  | 1209 [32m++++++++[m
+ frontend/src/app/notificaciones/[id].tsx           |  507 [32m++++[m
+ frontend/src/app/pago.tsx                          |  894 [32m++++++[m
+ frontend/src/app/pedido/[id].tsx                   | 1556 [32m++++++++++[m
+ frontend/src/app/pedidos.tsx                       |  474 [32m+++[m
+ frontend/src/app/privacidad-seguridad.tsx          | 1452 [32m+++++++++[m
+ frontend/src/app/producto/[id].tsx                 | 2461 [32m++++++++++++++++[m
+ frontend/src/app/producto/imagen/[id].tsx          |  608 [32m++++[m
+ frontend/src/app/productos.tsx                     |  731 [32m+++++[m
+ frontend/src/app/seguimiento/[id].tsx              |  276 [32m++[m
+ frontend/src/auth/components/AuthHeader.tsx        |    2 [32m+[m[31m-[m
+ frontend/src/auth/components/WelcomeContent.tsx    |  672 [32m+++++[m
+ frontend/src/auth/services/auth.service.ts         |  183 [32m+[m[31m-[m
+ frontend/src/components/Input/Input.tsx            |  228 [32m+[m[31m-[m
+ .../features/camera/components/CameraPreview.tsx   |  116 [32m+[m[31m-[m
+ .../features/carrito/components/CartBenefits.tsx   |  300 [32m++[m
+ .../carrito/components/CartCheckOutButton.tsx      |  188 [32m++[m
+ .../carrito/components/CartExploreBenefits.tsx     |  266 [32m++[m
+ .../src/features/carrito/components/CartHeader.tsx |  331 [32m+++[m
+ .../carrito/components/CartProductCard.tsx         |  850 [32m++++++[m
+ .../carrito/components/CartProductHeader.tsx       |  182 [32m++[m
+ .../carrito/components/CartRecommendations.tsx     |  728 [32m+++++[m
+ .../carrito/components/CartStatusState.tsx         |  113 [32m+[m
+ .../carrito/components/CartSummaryCard.tsx         |  427 [32m+++[m
+ .../features/carrito/components/EmptyCartState.tsx |  497 [32m++++[m
+ frontend/src/features/carrito/hooks/useCart.ts     |  549 [32m++++[m
+ .../carrito/hooks/useCartRecommendation.ts         |  177 [32m++[m
+ .../categories/components/AudienceCard.tsx         |  286 [32m++[m
+ .../categories/components/CategoryEmptyState.tsx   |  589 [32m++++[m
+ .../categories/components/CategoryGroup.tsx        |  520 [32m++++[m
+ .../categories/constants/categoryCatalog.ts        |  744 [32m+++++[m
+ .../categories/constants/categoryImages.ts         |  710 [32m+++++[m
+ .../features/checkout/components/AddressCard.tsx   |  369 [32m+++[m
+ .../checkout/components/AddressSection.tsx         |  582 [32m++++[m
+ .../checkout/components/CardPaymentForm.tsx        |  652 [32m++++[m
+ .../checkout/components/CashPaymentPanel.tsx       |  436 [32m+++[m
+ .../checkout/components/CheckoutBottomBar.tsx      |  225 [32m++[m
+ .../checkout/components/CheckoutHeader.tsx         |  215 [32m++[m
+ .../checkout/components/CheckoutIntroCard.tsx      |  137 [32m+[m
+ .../checkout/components/CheckoutStepper.tsx        |  319 [32m++[m
+ .../checkout/components/OrderSummaryCard.tsx       |  679 [32m+++++[m
+ .../checkout/components/PaymentMethodCard.tsx      |  334 [32m+++[m
+ .../checkout/components/PaymentMethodsSection.tsx  |  241 [32m++[m
+ .../checkout/components/PaymentSuccess.tsx         | 2005 [32m+++++++++++++[m
+ .../checkout/components/PersonalInfoCard.tsx       |  259 [32m++[m
+ .../features/checkout/components/PhoneSection.tsx  |  426 [32m+++[m
+ .../checkout/components/QrPaymentPanel.tsx         |  597 [32m++++[m
+ .../features/checkout/hooks/useCheckoutDelivery.ts |  530 [32m++++[m
+ .../features/checkout/hooks/useCheckoutPayment.ts  |  525 [32m++++[m
+ .../src/features/checkout/utils/checkout.utils.ts  |    0
+ .../comercios/components/ComercioCategories.tsx    |  767 [32m+++++[m
+ .../comercios/components/ComercioDetailStatus.tsx  |  141 [32m+[m
+ .../features/comercios/components/ComercioHero.tsx |  275 [32m++[m
+ .../comercios/components/ComercioIdentityCard.tsx  |  314 [32m++[m
+ .../comercios/components/ComercioProductCard.tsx   |  502 [32m++++[m
+ .../components/ComercioProductsSection.tsx         |  210 [32m++[m
+ .../comercios/components/ComercioPromoBanner.tsx   |  263 [32m++[m
+ .../comercios/components/ComercioStats.tsx         |  284 [32m++[m
+ .../comercios/components/StoreAudienceFilter.tsx   |  470 [32m+++[m
+ .../comercios/components/StoreCategoryGrid.tsx     |  141 [32m+[m
+ .../comercios/components/StoreCategoryHeader.tsx   |  180 [32m++[m
+ .../comercios/components/StoreCategoryHero.tsx     |  251 [32m++[m
+ .../components/StoreCategoryProductCard.tsx        |  608 [32m++++[m
+ .../comercios/components/StoreCategoryStatus.tsx   |  217 [32m++[m
+ .../comercios/components/StoreCategoryTabs.tsx     |  379 [32m+++[m
+ .../comercios/components/StoreCategoryToolbar.tsx  |  176 [32m++[m
+ .../src/features/comercios/utils/catalog.utils.ts  |   92 [32m+[m
+ .../src/features/comercios/utils/categoryImages.ts |  535 [32m++++[m
+ .../create-alert/components/AlertCategoryField.tsx |  963 [32m++++++[m
+ .../create-alert/components/AlertOfferToggle.tsx   |  257 [32m++[m
+ .../create-alert/components/AlertPhotoPicker.tsx   |  854 [32m++++++[m
+ .../create-alert/components/AlertPriceField.tsx    |  278 [32m++[m
+ .../create-alert/components/AlertSearchField.tsx   |  233 [32m++[m
+ .../create-alert/components/CreateAlertButton.tsx  |  216 [32m++[m
+ .../create-alert/components/CreateAlertHeader.tsx  |  262 [32m++[m
+ .../create-alert/components/CreateAlertHero.tsx    |  216 [32m++[m
+ .../components/AddressPickerMap.native.tsx         |  289 [32m++[m
+ .../delivery/components/AddressPickerMap.tsx       |    1 [32m+[m
+ .../delivery/components/AddressPickerMap.web.tsx   |  473 [32m+++[m
+ .../delivery/components/DeliveryMap.native.tsx     |  776 [32m+++++[m
+ .../features/delivery/components/DeliveryMap.tsx   |    6 [32m+[m
+ .../delivery/components/DeliveryMap.types.ts       |   10 [32m+[m
+ .../delivery/components/DeliveryMap.web.tsx        | 3102 [32m++++++++++++++++++++[m
+ .../features/explore/components/CategoryFilter.tsx |  263 [32m+[m[31m-[m
+ .../features/explore/components/ExploreHeader.tsx  |  331 [32m++[m[31m-[m
+ .../explore/components/ExploreSearchBar.tsx        |  354 [32m++[m[31m-[m
+ .../features/explore/components/FeaturedStore.tsx  |  266 [32m+[m[31m-[m
+ .../explore/components/FeaturedStoreSection.tsx    |  687 [32m++++[m[31m-[m
+ .../favoritos/components/EmptyFavoritesState.tsx   |  440 [32m+++[m
+ .../favoritos/components/FavoriteProductCard.tsx   |  649 [32m++++[m
+ .../components/FavoritesExploreButton.tsx          |  167 [32m++[m
+ .../favoritos/components/FavoritesFullState.tsx    |  354 [32m+++[m
+ .../favoritos/components/FavoritesHeader.tsx       |  270 [32m++[m
+ .../favoritos/components/FavoritesStatusState.tsx  |  114 [32m+[m
+ .../filtros/components/ColorFilterSection.tsx      |  322 [32m++[m
+ .../features/filtros/components/FilterActions.tsx  |  204 [32m++[m
+ .../filtros/components/FilterChipsSection.tsx      |  248 [32m++[m
+ .../features/filtros/components/FilterHeader.tsx   |  237 [32m++[m
+ .../filtros/components/FilterPickerModal.tsx       |  751 [32m+++++[m
+ .../filtros/components/FilterSelectionSection.tsx  |  332 [32m+++[m
+ .../filtros/components/GenderFilterSection.tsx     |  288 [32m++[m
+ .../filtros/components/OfferFilterSection.tsx      |  216 [32m++[m
+ .../filtros/components/OrderFilterSection.tsx      |  282 [32m++[m
+ .../filtros/components/PriceFilterSection.tsx      |  202 [32m++[m
+ .../filtros/components/SizeFilterSection.tsx       |  263 [32m++[m
+ frontend/src/features/filtros/hooks/useFiltros.ts  |  725 [32m+++++[m
+ frontend/src/features/filtros/types.ts             |   28 [32m+[m
+ .../features/home/components/CategorySection.tsx   |  413 [32m++[m[31m-[m
+ .../src/features/home/components/ComercioMap.tsx   |  143 [32m+[m
+ .../features/home/components/ComercioMap.web.tsx   |  326 [32m++[m
+ .../src/features/home/components/HeroBanner.tsx    |  435 [32m++[m[31m-[m
+ .../src/features/home/components/HomeHeader.tsx    |  305 [32m+[m[31m-[m
+ .../src/features/home/components/ProductCard.tsx   |  393 [32m+++[m
+ .../features/home/components/ProductSection.tsx    |  306 [32m++[m
+ .../src/features/home/components/SearchBar.tsx     |  372 [32m++[m[31m-[m
+ .../src/features/home/components/StoreCard.tsx     |  338 [32m++[m[31m-[m
+ .../src/features/home/components/StoreSection.tsx  |  443 [32m++[m[31m-[m
+ .../src/features/home/services/carrito.services.ts |  134 [32m+[m
+ .../home/services/catalog-cart.services.ts         |   61 [32m+[m
+ .../features/home/services/categoria.services.ts   |  117 [32m+[m
+ .../features/home/services/comercio.services.ts    |   77 [32m+[m
+ .../features/home/services/direccion.services.ts   |   77 [32m+[m
+ .../src/features/home/services/entrega.services.ts |   35 [32m+[m
+ .../features/home/services/favorito.services.ts    |   95 [32m+[m
+ .../src/features/home/services/pedido.services.ts  |  170 [32m++[m
+ .../features/home/services/producto.services.ts    |  187 [32m++[m
+ .../notificaciones/components/NotificacionCard.tsx |  229 [32m++[m
+ .../components/NotificacionesHeader.tsx            |  203 [32m++[m
+ .../components/NotificacionesTabs.tsx              |  171 [32m++[m
+ .../notifications/components/AlertCard.tsx         |  718 [32m++++[m[31m-[m
+ .../notifications/components/AlertHeader.tsx       |  320 [32m+[m[31m-[m
+ .../notifications/components/AlertSection.tsx      | 1294 [32m+++++++[m[31m-[m
+ .../notifications/components/HeroBanner.tsx        |   28 [32m+[m[31m-[m
+ .../notifications/components/HistoryAlertCard.tsx  |  674 [32m+++++[m
+ .../notifications/components/NewAlertButton.tsx    |   93 [32m+[m[31m-[m
+ .../notifications/components/NotificationsTabs.tsx |  419 [32m++[m[31m-[m
+ .../notifications/components/RankingSection.tsx    | 1265 [32m+++++++[m[31m-[m
+ .../notifications/components/StatusBadge.tsx       |   53 [32m+[m[31m-[m
+ .../notifications/services/alerta.services.ts      |  257 [32m++[m
+ .../src/features/pedidos/components/PedidoCard.tsx |  390 [32m+++[m
+ .../features/pedidos/components/PedidosFilters.tsx |  226 [32m++[m
+ .../features/pedidos/components/PedidosHeader.tsx  |  125 [32m+[m
+ .../pedidos/components/PedidosStatusState.tsx      |  211 [32m++[m
+ .../features/profile/components/DangerSection.tsx  |  580 [32m++++[m
+ .../features/profile/components/LogoutButton.tsx   |   89 [32m+[m
+ .../features/profile/components/MenuSection.tsx    |  425 [32m+++[m
+ .../features/profile/components/ProfileCard.tsx    |  407 [32m+++[m
+ .../features/profile/components/ProfileHeader.tsx  |  191 [32m++[m
+ .../features/profile/components/StatsSection.tsx   |  175 [32m++[m
+ .../profile/services/metodo-pago.services.ts       |  109 [32m+[m
+ .../features/profile/services/security.services.ts |   32 [32m+[m
+ .../seguimiento/components/DeliveryAddress.tsx     |  136 [32m+[m
+ .../seguimiento/components/DeliveryInfo.tsx        |  236 [32m++[m
+ .../seguimiento/components/ProductInfo.tsx         |  743 [32m+++++[m
+ .../seguimiento/components/TrackingBottomSheet.tsx | 1455 [32m+++++++++[m
+ .../seguimiento/components/TrackingError.tsx       |  156 [32m+[m
+ .../seguimiento/components/TrackingHeader.tsx      |  104 [32m+[m
+ .../seguimiento/components/TrackingLoading.tsx     |   45 [32m+[m
+ .../seguimiento/components/TrackingStatusCard.tsx  |  449 [32m+++[m
+ .../features/seguimiento/hooks/useOrderTracking.ts |  586 [32m++++[m
+ .../seguimiento/utils/productInfo.utils.ts         |   61 [32m+[m
+ .../components/CameraCaptureButton.tsx             |  142 [32m+[m
+ .../components/SimilarProductCard.tsx              |  422 [32m+++[m
+ .../components/VisualSearchBottomSheet.tsx         |  887 [32m++++++[m
+ .../components/VisualSearchCamera.tsx              | 1559 [32m++++++++++[m
+ .../components/VisualSearchLoading.tsx             |  192 [32m++[m
+ .../visual-search/hooks/useVisualSearch.ts         |  241 [32m++[m
+ .../visual-search/services/visualSearch.service.ts |  162 [32m+[m
+ frontend/src/features/visual-search/types.ts       |   59 [32m+[m
+ frontend/src/services/api.ts                       |  436 [32m++[m[31m-[m
+ frontend/src/store/AuthContext.tsx                 |  231 [32m+[m[31m-[m
+ frontend/src/theme/colors.ts                       |    4 [32m+[m[31m-[m
+ frontend/src/types/css.d.ts                        |    1 [32m+[m
+ 453 files changed, 105458 insertions(+), 1702 deletions(-)

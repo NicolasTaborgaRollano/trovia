@@ -1,6 +1,11 @@
-import { Image, Pressable, StyleSheet, View } from "react-native";
 import {
-  Heart,
+  Image,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
+
+import {
   MapPin,
   Star,
 } from "lucide-react-native";
@@ -10,74 +15,104 @@ import { Theme } from "@/theme";
 
 interface FeaturedStoreProps {
   name: string;
-  category: string;
+
+  description?: string | null;
+
   location: string;
-  rating: number;
-  reviews?: number;
-  distance?: string;
-  closesAt?: string;
+
   image: string;
+
+  rating?: number | null;
+
+  ratingCount?: number | null;
+
+  openUntil?: string | null;
+
+  onPress?: () => void;
 }
 
 export function FeaturedStore({
   name,
-  category,
+  description,
   location,
-  rating,
-  reviews = 0,
-  distance = "0 km",
-  closesAt = "20:00",
   image,
+  rating,
+  ratingCount,
+  openUntil,
+  onPress,
 }: FeaturedStoreProps) {
   return (
-    <Pressable style={styles.card}>
+    <Pressable
+      style={({ pressed }) => [
+        styles.card,
+        pressed && styles.cardPressed,
+      ]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver tienda ${name}`}
+    >
+      {/* IMAGEN */}
       <Image
-        source={{ uri: image }}
+        source={{
+          uri: image,
+        }}
         style={styles.image}
+        resizeMode="cover"
       />
 
+      {/* CONTENIDO */}
       <View style={styles.content}>
-        <View style={styles.header}>
-          <AppText
-            variant="title"
-            weight="bold"
-            numberOfLines={1}
-            style={styles.title}
-          >
-            {name}
-          </AppText>
-
-          <Pressable style={styles.favoriteButton}>
-            <Heart
-              size={22}
-              color={Theme.colors.textSecondary}
-            />
-          </Pressable>
-        </View>
-
+        {/* NOMBRE */}
         <AppText
-          numberOfLines={2}
-          style={styles.category}
+          weight="bold"
+          numberOfLines={1}
+          style={styles.title}
         >
-          {category}
+          {name}
         </AppText>
 
+        {/* DESCRIPCIÓN */}
+        {description ? (
+          <AppText
+            numberOfLines={1}
+            style={styles.description}
+          >
+            {description}
+          </AppText>
+        ) : null}
+
+        {/* CALIFICACIÓN */}
         <View style={styles.ratingRow}>
           <Star
-            size={15}
-            fill="#4F46E5"
-            color="#4F46E5"
+            size={14}
+            color={Theme.colors.primary}
+            fill={
+              rating != null
+                ? Theme.colors.primary
+                : "transparent"
+            }
+            strokeWidth={2}
           />
 
-          <AppText style={styles.rating}>
-            {rating.toFixed(1)} ({reviews})
+          <AppText style={styles.ratingText}>
+            {rating != null
+              ? rating.toFixed(1)
+              : "Sin calificación"}
           </AppText>
+
+          {ratingCount != null ? (
+            <AppText style={styles.ratingText}>
+              ({ratingCount})
+            </AppText>
+          ) : null}
         </View>
 
+        {/* UBICACIÓN */}
         <View style={styles.locationRow}>
           <MapPin
-            size={15}
+            size={14}
             color={Theme.colors.textSecondary}
+            strokeWidth={2}
           />
 
           <AppText
@@ -88,13 +123,15 @@ export function FeaturedStore({
           </AppText>
         </View>
 
+        {/* HORARIO */}
         <View style={styles.bottomRow}>
-          <AppText style={styles.distance}>
-            {distance}
-          </AppText>
-
-          <AppText style={styles.open}>
-            Abre hasta {closesAt}
+          <AppText
+            numberOfLines={1}
+            style={styles.openUntil}
+          >
+            {openUntil
+              ? `Abre hasta ${openUntil}`
+              : "Horario no disponible"}
           </AppText>
         </View>
       </View>
@@ -104,82 +141,149 @@ export function FeaturedStore({
 
 const styles = StyleSheet.create({
   card: {
+    position: "relative",
+
+    width: "100%",
+    minHeight: 126,
+
     flexDirection: "row",
-    backgroundColor: Theme.colors.white,
+
+    backgroundColor:
+      Theme.colors.white,
+
     borderRadius: 18,
+
     borderWidth: 1,
-    borderColor: Theme.colors.border,
+    borderColor:
+      Theme.colors.border,
+
     overflow: "hidden",
-    marginBottom: 16,
+
+    marginBottom: 12,
   },
 
+  cardPressed: {
+    opacity: 0.82,
+  },
+
+  /*
+   * IMAGEN IZQUIERDA
+   */
   image: {
-    width: 125,
-    height: 125,
+    position: "absolute",
+
+    top: 0,
+    bottom: 0,
+    left: 0,
+
+    width: 138,
+    height: "100%",
   },
 
+  /*
+   * CONTENIDO DERECHO
+   */
   content: {
     flex: 1,
-    padding: 14,
-    justifyContent: "space-between",
+
+    minHeight: 126,
+
+    marginLeft: 138,
+
+    paddingLeft: 14,
+    paddingRight: 12,
+
+    paddingTop: 9,
+    paddingBottom: 8,
+
+    justifyContent: "center",
   },
 
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-  },
-
+  /*
+   * NOMBRE
+   */
   title: {
-    flex: 1,
-    marginRight: 1,
+    fontSize: 17,
+    lineHeight: 21,
+
+    color:
+      Theme.colors.text,
+
+    marginBottom: 3,
   },
 
-  favoriteButton: {
-    padding: 2,
+  /*
+   * DESCRIPCIÓN
+   */
+  description: {
+    fontSize: 11.5,
+    lineHeight: 15,
+
+    color:
+      Theme.colors.textSecondary,
+
+    marginBottom: 7,
   },
 
-  category: {
-    color: Theme.colors.textSecondary,
-    marginTop: 4,
-    marginBottom: 8,
-  },
-
+  /*
+   * CALIFICACIÓN
+   */
   ratingRow: {
     flexDirection: "row",
+
     alignItems: "center",
-    gap: 6,
-    marginBottom: 8,
+
+    gap: 4,
+
+    marginBottom: 7,
   },
 
-  rating: {
-    color: Theme.colors.text,
+  ratingText: {
+    fontSize: 11.5,
+    lineHeight: 15,
+
+    color:
+      Theme.colors.textSecondary,
   },
 
+  /*
+   * UBICACIÓN
+   */
   locationRow: {
     flexDirection: "row",
+
     alignItems: "center",
-    gap: 6,
-    marginBottom: 10,
+
+    gap: 5,
+
+    marginBottom: 5,
   },
 
   location: {
     flex: 1,
-    color: Theme.colors.textSecondary,
+
+    fontSize: 11.5,
+    lineHeight: 15,
+
+    color:
+      Theme.colors.textSecondary,
   },
 
+  /*
+   * HORARIO
+   */
   bottomRow: {
     flexDirection: "row",
+
     alignItems: "center",
   },
 
-  distance: {
-    color: Theme.colors.textSecondary,
-  },
+  openUntil: {
+    fontSize: 11.5,
+    lineHeight: 15,
 
-  open: {
-    marginLeft: 8,
-    color: "#22C55E",
-    fontWeight: "600",
+    color: "#2E8B57",
+
+    fontWeight: "500",
   },
 });

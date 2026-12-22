@@ -1,0 +1,263 @@
+import {
+  StyleSheet,
+  View,
+} from "react-native";
+
+import {
+  Ruler,
+} from "lucide-react-native";
+
+import {
+  AppText,
+} from "@/components/Text/AppText";
+
+import {
+  Theme,
+} from "@/theme";
+
+/*
+ * =====================================================
+ * TALLAS
+ * =====================================================
+ *
+ * Opciones visuales.
+ *
+ * Todavía no existe filtrado por talla.
+ * =====================================================
+ */
+
+const sizeOptions = [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+];
+
+/*
+ * =====================================================
+ * COMPONENTE
+ * =====================================================
+ */
+
+export function SizeFilterSection() {
+  return (
+    <View style={styles.section}>
+      {/*
+       * ===============================================
+       * ENCABEZADO
+       * ===============================================
+       */}
+
+      <View style={styles.header}>
+        <View style={styles.headerLeft}>
+          <Ruler
+            size={22}
+            strokeWidth={1.9}
+            color={Theme.colors.text}
+          />
+
+          <AppText
+            weight="bold"
+            style={styles.title}
+          >
+            Talla
+          </AppText>
+        </View>
+
+        <View style={styles.pendingBadge}>
+          <AppText
+            style={styles.pendingBadgeText}
+          >
+            Próximamente
+          </AppText>
+        </View>
+      </View>
+
+      {/*
+       * ===============================================
+       * OPCIONES DE TALLA
+       * ===============================================
+       *
+       * Son View, no Pressable.
+       *
+       * Ninguna talla puede seleccionarse hasta
+       * que exista el filtro real.
+       * ===============================================
+       */}
+
+      <View style={styles.chipsContainer}>
+        {sizeOptions.map((size) => (
+          <View
+            key={size}
+            style={styles.chip}
+            accessibilityLabel={
+              `Talla ${size}. Disponible próximamente.`
+            }
+          >
+            <AppText
+              weight="medium"
+              style={styles.chipText}
+            >
+              {size}
+            </AppText>
+          </View>
+        ))}
+      </View>
+
+      {/*
+       * ===============================================
+       * DESCRIPCIÓN
+       * ===============================================
+       */}
+
+      <AppText
+        style={styles.description}
+      >
+        Podrás filtrar por talla cuando
+        agreguemos las variantes a las prendas.
+      </AppText>
+    </View>
+  );
+}
+
+/*
+ * =====================================================
+ * ESTILOS
+ * =====================================================
+ */
+
+const styles = StyleSheet.create({
+  /*
+   * ===================================================
+   * SECCIÓN
+   * ===================================================
+   */
+
+  section: {
+    width: "100%",
+
+    marginBottom: 28,
+  },
+
+  /*
+   * ===================================================
+   * ENCABEZADO
+   * ===================================================
+   */
+
+  header: {
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    justifyContent: "space-between",
+
+    gap: 10,
+
+    marginBottom: 15,
+  },
+
+  headerLeft: {
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    flexShrink: 1,
+
+    gap: 11,
+  },
+
+  title: {
+    fontSize: 19,
+
+    lineHeight: 25,
+
+    color: Theme.colors.text,
+  },
+
+  /*
+   * ===================================================
+   * INDICADOR PRÓXIMAMENTE
+   * ===================================================
+   */
+
+  pendingBadge: {
+    paddingHorizontal: 9,
+
+    paddingVertical: 5,
+
+    borderRadius: 20,
+
+    backgroundColor: "#F7F6FA",
+  },
+
+  pendingBadgeText: {
+    fontSize: 10,
+
+    lineHeight: 14,
+
+    color: Theme.colors.textSecondary,
+  },
+
+  /*
+   * ===================================================
+   * TALLAS
+   * ===================================================
+   */
+
+  chipsContainer: {
+    flexDirection: "row",
+
+    flexWrap: "wrap",
+
+    gap: 9,
+  },
+
+  chip: {
+    minWidth: 49,
+
+    minHeight: 43,
+
+    paddingHorizontal: 14,
+
+    borderRadius: 23,
+
+    borderWidth: 1,
+
+    borderColor: "#E8E6EF",
+
+    backgroundColor: Theme.colors.white,
+
+    justifyContent: "center",
+
+    alignItems: "center",
+
+    opacity: 0.65,
+  },
+
+  chipText: {
+    fontSize: 13,
+
+    lineHeight: 18,
+
+    color: Theme.colors.textSecondary,
+  },
+
+  /*
+   * ===================================================
+   * DESCRIPCIÓN
+   * ===================================================
+   */
+
+  description: {
+    marginTop: 12,
+
+    fontSize: 11,
+
+    lineHeight: 17,
+
+    color: Theme.colors.textSecondary,
+  },
+});

@@ -1,65 +1,361 @@
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
-import { Search, SlidersHorizontal } from "lucide-react-native";
+import {
+  Animated,
+  Easing,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 
-import { Theme } from "@/theme";
+import {
+  useRef,
+} from "react";
 
-export function ExploreSearchBar() {
+import {
+  router,
+} from "expo-router";
+
+import {
+  Search,
+  SlidersHorizontal,
+} from "lucide-react-native";
+
+import {
+  Theme,
+} from "@/theme";
+
+const EXPLORE_BACKGROUND = "#FCFCFC";
+
+interface ExploreSearchBarProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export function ExploreSearchBar({
+  value,
+  onChange,
+}: ExploreSearchBarProps) {
+  /*
+   * =====================================================
+   * ANIMACIÓN DEL BUSCADOR
+   * =====================================================
+   */
+
+  const searchPulse = useRef(
+    new Animated.Value(0)
+  ).current;
+
+  const searchAnimation = useRef<
+    Animated.CompositeAnimation | null
+  >(null);
+
+  const searchScale =
+    searchPulse.interpolate({
+      inputRange: [
+        0,
+        1,
+      ],
+
+      outputRange: [
+        1,
+        0.975,
+      ],
+    });
+
+  const searchBorderColor =
+    searchPulse.interpolate({
+      inputRange: [
+        0,
+        1,
+      ],
+
+      outputRange: [
+        Theme.colors.border,
+        Theme.colors.primary,
+      ],
+    });
+
+  function animateSearch() {
+    searchAnimation.current?.stop();
+
+    searchPulse.setValue(0);
+
+    searchAnimation.current =
+      Animated.sequence([
+        Animated.timing(
+          searchPulse,
+          {
+            toValue: 1,
+
+            duration: 135,
+
+            easing:
+              Easing.out(
+                Easing.cubic
+              ),
+
+            useNativeDriver: false,
+          }
+        ),
+
+        Animated.timing(
+          searchPulse,
+          {
+            toValue: 0,
+
+            duration: 260,
+
+            easing:
+              Easing.out(
+                Easing.back(1.2)
+              ),
+
+            useNativeDriver: false,
+          }
+        ),
+      ]);
+
+    searchAnimation.current.start();
+  }
+
+  /*
+   * =====================================================
+   * ANIMACIÓN DEL BOTÓN DE FILTROS
+   * =====================================================
+   *
+   * Zoom central:
+   * 1 -> 1.18 -> 1
+   *
+   * Abre filtros en el punto máximo,
+   * sin esperar al regreso.
+   * =====================================================
+   */
+
+  const filterScale = useRef(
+    new Animated.Value(1)
+  ).current;
+
+  const filterNavigating = useRef(
+    false
+  );
+
+  function handleFiltersPress() {
+    if (
+      filterNavigating.current
+    ) {
+      return;
+    }
+
+    filterNavigating.current = true;
+
+    filterScale.stopAnimation();
+
+    filterScale.setValue(1);
+
+    /*
+     * PRIMERA FASE:
+     * Zoom hacia delante.
+     */
+
+    Animated.timing(
+      filterScale,
+      {
+        toValue: 1.18,
+
+        duration: 105,
+
+        easing:
+          Easing.out(
+            Easing.cubic
+          ),
+
+        useNativeDriver: true,
+      }
+    ).start(
+      ({ finished }) => {
+        if (!finished) {
+          filterNavigating.current = false;
+
+          filterScale.setValue(1);
+
+          return;
+        }
+
+        /*
+         * SEGUNDA FASE:
+         * Navegar en el punto máximo.
+         */
+
+        router.push("/filtros");
+
+        /*
+         * TERCERA FASE:
+         * Regresar suavemente.
+         */
+
+        Animated.spring(
+          filterScale,
+          {
+            toValue: 1,
+
+            friction: 5,
+
+            tension: 150,
+
+            useNativeDriver: true,
+          }
+        ).start(() => {
+          filterNavigating.current = false;
+        });
+      }
+    );
+  }
+
+  /*
+   * =====================================================
+   * UI
+   * =====================================================
+   */
+
   return (
     <View style={styles.container}>
-      <View style={styles.searchContainer}>
+      <Animated.View
+        style={[
+          styles.searchContainer,
+
+          {
+            borderColor:
+              searchBorderColor,
+
+            transform: [
+              {
+                scale:
+                  searchScale,
+              },
+            ],
+          },
+        ]}
+      >
         <Search
-          size={22}
+          size={19}
           color={Theme.colors.textSecondary}
           strokeWidth={2}
         />
 
         <TextInput
-          style={styles.input}
+          value={value}
+          onChangeText={onChange}
+          onFocus={animateSearch}
+          style={[
+            styles.input,
+
+            Platform.OS === "web"
+              ? ({
+                  outline: "none",
+                } as any)
+              : null,
+          ]}
           placeholder="Buscar tiendas o productos"
-          placeholderTextColor={Theme.colors.textMuted}
+          placeholderTextColor={
+            Theme.colors.textMuted
+          }
+          returnKeyType="search"
         />
 
-        <Pressable style={styles.filterButton}>
-          <SlidersHorizontal
-            size={22}
-            color={Theme.colors.primary}
-            strokeWidth={2}
-          />
-        </Pressable>
-      </View>
+        <Animated.View
+          style={{
+            transform: [
+              {
+                scale:
+                  filterScale,
+              },
+            ],
+          }}
+        >
+          <Pressable
+            style={({
+              pressed,
+            }) => [
+              styles.filterButton,
+
+              pressed &&
+                styles.filterButtonPressed,
+            ]}
+            onPress={
+              handleFiltersPress
+            }
+            accessibilityRole="button"
+            accessibilityLabel="Abrir filtros"
+          >
+            <SlidersHorizontal
+              size={19}
+              color={Theme.colors.primary}
+              strokeWidth={2}
+            />
+          </Pressable>
+        </Animated.View>
+      </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 15,
+    marginBottom: 0,
+
+    backgroundColor:
+      EXPLORE_BACKGROUND,
   },
 
   searchContainer: {
-    height: 56,
+    height: 48,
+
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: Theme.colors.white,
-    borderRadius: 18,
+
+    backgroundColor:
+      EXPLORE_BACKGROUND,
+
+    borderRadius: 14,
+
     borderWidth: 1,
-    borderColor: Theme.colors.border,
-    paddingLeft: 16,
-    paddingRight: 8,
+
+    borderColor:
+      Theme.colors.border,
+
+    paddingLeft: 13,
+    paddingRight: 7,
   },
 
   input: {
     flex: 1,
-    marginLeft: 12,
-    color: Theme.colors.text,
-    fontSize: 15,
+
+    minWidth: 0,
+
+    marginLeft: 9,
+
+    backgroundColor:
+      "transparent",
+
+    color:
+      Theme.colors.text,
+
+    fontSize: 13,
   },
 
   filterButton: {
-    width: 35,
-    height: 35,
+    width: 30,
+    height: 30,
+
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: 12,
+
+    borderRadius: 10,
+  },
+
+  filterButtonPressed: {
+    backgroundColor:
+      Theme.colors.catback,
   },
 });

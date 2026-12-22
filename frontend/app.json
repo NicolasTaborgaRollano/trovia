@@ -12,7 +12,8 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Trovia necesita acceder a la cámara para buscar prendas similares.",
         "NSPhotoLibraryUsageDescription": "Trovia necesita acceder a tu galería para analizar imágenes de prendas.",
-        "NSPhotoLibraryAddUsageDescription": "Trovia puede guardar imágenes procesadas en tu galería."
+        "NSPhotoLibraryAddUsageDescription": "Trovia puede guardar imágenes procesadas en tu galería.",
+        "NSLocationWhenInUseUsageDescription": "Trovia usa tu ubicación para centrar el mapa y mostrar tu posición durante el seguimiento de la entrega."
       }
     },
     "android": {
@@ -25,7 +26,10 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES"
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
     "web": {
@@ -49,11 +53,18 @@
           "imageWidth": 76
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "05bfc5f0-821c-4811-82cf-4ea8c1a5d46e"
+      }
     }
   }
 }

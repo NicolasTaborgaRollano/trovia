@@ -15,7 +15,7 @@ export function AuthHeader({
   return (
     <View style={styles.container}>
       <Image
-        source={require("../../../assets/images/trovia.png")}
+        source={require("../../../assets/images/Extras/trovia.png")}
         style={styles.logo}
         resizeMode="contain"
       />

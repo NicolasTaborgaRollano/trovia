@@ -1,0 +1,77 @@
+﻿
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+node_modules/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.*.example
+!.env.*.template
+.env*.local
+
+# ==========================================
+# EXPO AND BUILD
+# ==========================================
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# ==========================================
+# NATIVE AND MOBILE
+# ==========================================
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Generated native folders (frontend)
+ /frontend/ios/
+ /frontend/android/
+
+# ==========================================
+# METRO AND DEBUG
+# ==========================================
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+*.pem
+
+# ==========================================
+# DATABASE BACKUPS
+# ==========================================
+*.dump
+*.backup
+*.bak
+*.sql.gz
+
+# ==========================================
+# RUNTIME UPLOADS
+# ==========================================
+backend/uploads/alertas/
+
+# Local development tools and caches
+frontend/Microsoft/
+# Internal ChatGPT context files
+/CONTEXTO_PARA_CHATGPT.md
+/CONTEXTO_PARA_CHATGPT_ACTUALIZADO.md
+# Installer files
+*.exe

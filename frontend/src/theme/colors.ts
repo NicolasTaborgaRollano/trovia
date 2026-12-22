@@ -1,7 +1,7 @@
 export const Colors = {
   // Brand
-  primary: "#7934fa",
-  primaryDark: "#4520D6",
+  primary: "#3A04D4",
+  primaryDark: "#4520b6",
   primaryLight: "#7C5CF7",
 
   // Base

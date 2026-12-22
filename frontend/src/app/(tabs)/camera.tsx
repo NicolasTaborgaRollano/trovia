@@ -1,18 +1,9 @@
-import { StyleSheet, View } from "react-native";
-
-import { CameraPreview } from "@/features/camera/components/CameraPreview";
+import {
+  VisualSearchCamera,
+} from "@/features/visual-search/components/VisualSearchCamera";
 
 export default function CameraScreen() {
   return (
-    <View style={styles.container}>
-      <CameraPreview />
-    </View>
+    <VisualSearchCamera />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-  },
-});
